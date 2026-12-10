@@ -1,0 +1,12 @@
+# GATE — EMBERVALE (best-farming-game-20261210-0800)
+- Juara 1: $21.01 · total $100 · paid 50 · fee $1 (belum dibayar, menunggu ACC Bos) · deadline 11 Des 2026 08:00Z / 15:00 WIB
+- Papan live 10 Des 2026 10:07 WIB: submissions 0 (field kosong), blind rounds
+- Model penulis (builder): Multos openai-gpt6-astra (terverifikasi panggilan: ASTRA_OK + 8 file build)
+- Model juri prejudge: Muse Spark 1.3 vision (berbeda dari builder; Multos glm-5-3-flash tidak bisa vision lewat adapter — gambar ter-strip, terbukti dari balasan juri)
+- Brief juri: game farming lengkap terlihat di screenshot — lahan tilled crops multi-stage, karakter+tool, inventory seed/harvest, day/season counter; original; statis desktop Chrome keyboard+mouse; AI judge pairwise screenshot+outline source. Judge model kit: superbot (competition.yaml), rounds 3 + playoff 40.
+- Prejudge: 87/100 (kelengkapan 27/30 · visual 21/25 · depth 17/20 · HUD 14/15 · staging 8/10)
+- Duel BT: ~0.60 (proxy 1 duel vs SEASONFALL GARDEN cover entry gardening juara-1-lane kami sebelumnya: menang tipis polish/readability, kalah densitas label tanaman; field farming asli masih 0 entry sehingga duel vs papan asli belum bisa)
+- Gate submit (prejudge >=99 DAN BT >=0.75): BELUM LOLOS — gap: prejudge -12, BT -0.15 (proxy)
+- Gap mentok terukur: polish visual (farmer lebih besar, crops 3 sub-plant/tile, prime glow) terblokir Multos HTTP 429 rate-limit 10 Des ~10:05 WIB (hard stop provider); patch siap di lane-a/prompts/farm-patch.txt untuk builder sesudah kuota pulih.
+- Verifikasi: headless Chrome 0 console error; gameplay node-test till->plant->water->prime->harvest x2->sell +18 coin PASS; dossier build PASS 670K (<1.5MiB); 4 screenshot <=256KiB 1280x720.
+- Submit: TIDAK dilakukan. Perintah siap: makefun submit best-farming-game-20261210-0800 (fee $1 menunggu ACC Bos).
