@@ -222,8 +222,8 @@ function drawTopHud(ctx, state) {
   const dayT = Math.max(0, Math.min(1, state.dayT || 0));
   const cx = 488;
   const cy = 34;
-  ctx.strokeStyle = 'rgba(229, 229, 180, 0.3)';
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = 'rgba(229, 229, 180, 0.55)';
+  ctx.lineWidth = 3.5;
   ctx.beginPath();
   ctx.arc(cx, cy + 4, 17, Math.PI, Math.PI * 2);
   ctx.stroke();
@@ -236,7 +236,7 @@ function drawTopHud(ctx, state) {
   ctx.beginPath();
   ctx.arc(cx + Math.cos(sunA) * 17, cy + 4 + Math.sin(sunA) * 17, 5, 0, Math.PI * 2);
   ctx.fill();
-  text(ctx, 'DAYLIGHT', 517, 25, 9, '#b9c6a9', 700);
+  text(ctx, 'DAYLIGHT', 517, 25, 9.5, '#e6efc8', 800);
   const hour = Math.floor(dayT * 12) + 6;
   const displayHour = hour > 12 ? hour - 12 : hour;
   text(ctx, `${displayHour}:00 ${hour >= 12 ? 'PM' : 'AM'}`, 517, 42, 13, '#fff4d7', 750);
@@ -244,10 +244,10 @@ function drawTopHud(ctx, state) {
   drawCoin(ctx, 688, 31, 11);
   text(ctx, state.coins ?? 0, 707, 32, 16, '#fff4d7', 800);
 
-  text(ctx, 'ENERGY', 794, 20, 9, '#b9c6a9', 750);
-  roundedRect(ctx, 794, 29, 122, 13, 7, '#263f34');
+  text(ctx, 'ENERGY', 794, 20, 9.5, '#e6efc8', 800);
+  roundedRect(ctx, 794, 28, 122, 15, 7, '#1d3329', 'rgba(255,244,215,0.35)', 1);
   const energy = Math.max(0, Math.min(100, state.energy ?? 0));
-  if (energy > 0) roundedRect(ctx, 796, 31, 118 * energy / 100, 9, 5, energy < 25 ? '#d77453' : '#8cbe73');
+  if (energy > 0) roundedRect(ctx, 796, 30, 118 * energy / 100, 11, 5, energy < 25 ? '#e07a52' : '#a5d68a');
   text(ctx, `${Math.round(energy)}%`, 923, 36, 11, '#fff4d7', 750);
 
   drawStar(ctx, 1001, 31, 12, '#f3c35d');
@@ -448,7 +448,7 @@ function drawLogo(ctx, x, y, size, color = '#fff0ca') {
 
 function drawTitle(ctx) {
   ctx.save();
-  ctx.fillStyle = 'rgba(17, 34, 26, 0.61)';
+  ctx.fillStyle = 'rgba(17, 34, 26, 0.40)';
   ctx.fillRect(0, 0, 1280, 720);
 
   drawLogo(ctx, 640, 152, 52);
@@ -456,8 +456,9 @@ function drawTitle(ctx) {
   roundedRect(ctx, 548, 222, 184, 27, 13, 'rgba(235, 192, 98, 0.2)', 'rgba(255, 238, 184, 0.34)');
   text(ctx, 'A COZY FARMING ADVENTURE', 640, 235.5, 9, '#f8d888', 800, 'center');
 
-  overlayPanel(ctx, 365, 282, 550, 222);
-  text(ctx, 'A little patch of earth. A whole year to make it bloom.', 640, 317, 14, '#455944', 700, 'center');
+  overlayPanel(ctx, 86, 196, 386, 306);
+  text(ctx, 'A little patch of earth.', 279, 230, 14, '#455944', 700, 'center');
+  text(ctx, 'A whole year to make it bloom.', 279, 250, 14, '#455944', 700, 'center');
 
   const controls = [
     ['MOVE', 'WASD  /  Arrow keys'],
@@ -466,16 +467,17 @@ function drawTitle(ctx) {
     ['SELL', 'E  ·  Sell your gathered harvest']
   ];
   for (let i = 0; i < controls.length; i++) {
-    const yy = 350 + i * 31;
-    roundedRect(ctx, 401, yy - 11, 67, 21, 7, '#e8efdc');
-    text(ctx, controls[i][0], 434.5, yy, 8, '#587450', 800, 'center');
-    text(ctx, controls[i][1], 485, yy, 11, '#4f5d4b', 650);
+    const yy = 288 + i * 36;
+    roundedRect(ctx, 110, yy - 11, 67, 21, 7, '#e8efdc');
+    text(ctx, controls[i][0], 143.5, yy, 8, '#587450', 800, 'center');
+    text(ctx, controls[i][1], 190, yy, 10.5, '#4f5d4b', 650);
   }
-  roundedRect(ctx, 427, 466, 426, 27, 10, '#55784d');
-  text(ctx, 'PRESS ENTER OR CLICK TO START', 640, 479.5, 11, '#fff6dd', 800, 'center');
+  roundedRect(ctx, 110, 440, 338, 30, 10, '#55784d');
+  text(ctx, 'PRESS ENTER OR CLICK TO START', 279, 455, 11, '#fff6dd', 800, 'center');
 
-  text(ctx, 'Tend your crops, fulfill market orders, and follow the seasons.', 640, 540, 11, '#f4e8c9', 650, 'center');
-  text(ctx, 'A fresh year is waiting.', 640, 562, 10, 'rgba(255,244,216,0.76)', 600, 'center');
+  text(ctx, 'Tend your crops, fulfill market orders,', 279, 528, 11, '#f4e8c9', 650, 'center');
+  text(ctx, 'and follow the seasons.', 279, 546, 11, '#f4e8c9', 650, 'center');
+  text(ctx, 'A fresh year is waiting.', 279, 568, 10, 'rgba(255,244,216,0.76)', 600, 'center');
   ctx.restore();
 }
 
@@ -501,52 +503,55 @@ function gradeFor(score) {
 
 function drawOver(ctx, state, best) {
   ctx.save();
-  ctx.fillStyle = 'rgba(18, 34, 27, 0.64)';
+  ctx.fillStyle = 'rgba(18, 34, 27, 0.44)';
   ctx.fillRect(0, 0, 1280, 720);
 
-  overlayPanel(ctx, 390, 126, 500, 468);
-  roundedRect(ctx, 547, 153, 186, 28, 13, '#e9efdc');
-  text(ctx, 'YEAR 1 COMPLETE', 640, 167, 9, '#627953', 800, 'center');
-  text(ctx, 'A year well grown', 640, 218, 29, '#344b39', 900, 'center');
-  text(ctx, 'Your fields have carried you through every season.', 640, 246, 11, '#788272', 600, 'center');
+  overlayPanel(ctx, 86, 116, 388, 492);
+  roundedRect(ctx, 187, 140, 186, 28, 13, '#e9efdc');
+  text(ctx, 'YEAR 1 COMPLETE', 280, 154, 9, '#627953', 800, 'center');
+  text(ctx, 'A year well grown', 280, 204, 27, '#344b39', 900, 'center');
+  text(ctx, 'Your fields have carried you', 280, 228, 11, '#788272', 600, 'center');
+  text(ctx, 'through every season.', 280, 244, 11, '#788272', 600, 'center');
 
   const score = Number(state.score || 0);
   const grade = gradeFor(score);
   ctx.save();
   ctx.shadowColor = 'rgba(71, 83, 45, 0.13)';
   ctx.shadowBlur = 10;
-  roundedRect(ctx, 434, 272, 412, 86, 17, '#f4edcf', '#e7d69e');
+  roundedRect(ctx, 110, 258, 340, 86, 17, '#f4edcf', '#e7d69e');
   ctx.restore();
-  text(ctx, 'FINAL FARM SCORE', 640, 292, 9, '#8c7950', 800, 'center');
-  text(ctx, score.toLocaleString(), 640, 326, 38, '#4d693f', 900, 'center');
-  roundedRect(ctx, 782, 286, 42, 42, 14, '#e4b650');
-  text(ctx, grade, 803, 307, 22, '#fff7df', 900, 'center');
+  text(ctx, 'FINAL FARM SCORE', 280, 278, 9, '#8c7950', 800, 'center');
+  text(ctx, score.toLocaleString(), 280, 312, 38, '#4d693f', 900, 'center');
+  roundedRect(ctx, 392, 272, 42, 42, 14, '#e4b650');
+  text(ctx, grade, 413, 293, 22, '#fff7df', 900, 'center');
 
   const rows = [
     ['Coins earned', `¢${state.coins ?? 0}`, 'coin'],
     ['Stars collected', `${state.stars ?? 0}`, 'star'],
+    ['Market orders filled', `${state.ordersDone ?? 0}`, 'best'],
+    ['Prime harvests', `${state.primeHarvests ?? 0}`, 'star'],
     ['Best farm score', `${Math.max(Number(best) || 0, score).toLocaleString()}`, 'best']
   ];
   for (let i = 0; i < rows.length; i++) {
-    const yy = 391 + i * 39;
+    const yy = 378 + i * 33;
     if (i > 0) {
       ctx.strokeStyle = 'rgba(80, 93, 67, 0.11)';
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(440, yy - 19);
-      ctx.lineTo(840, yy - 19);
+      ctx.moveTo(116, yy - 16);
+      ctx.lineTo(444, yy - 16);
       ctx.stroke();
     }
-    if (rows[i][2] === 'coin') drawCoin(ctx, 457, yy, 8);
-    else if (rows[i][2] === 'star') drawStar(ctx, 457, yy, 10, '#eab54f');
-    else text(ctx, '✦', 457, yy, 17, '#769066', 800, 'center');
-    text(ctx, rows[i][0], 478, yy, 12, '#687565', 650);
-    text(ctx, rows[i][1], 824, yy, 13, '#3d553d', 800, 'right');
+    if (rows[i][2] === 'coin') drawCoin(ctx, 133, yy, 8);
+    else if (rows[i][2] === 'star') drawStar(ctx, 133, yy, 10, '#eab54f');
+    else text(ctx, '✦', 133, yy, 17, '#769066', 800, 'center');
+    text(ctx, rows[i][0], 154, yy, 12, '#687565', 650);
+    text(ctx, rows[i][1], 444, yy, 13, '#3d553d', 800, 'right');
   }
 
-  roundedRect(ctx, 440, 516, 400, 43, 12, '#55784d');
-  text(ctx, 'PRESS ENTER OR CLICK TO GROW ANOTHER YEAR', 640, 537.5, 10, '#fff6df', 800, 'center');
-  text(ctx, 'Thank you for making Embervale bloom.', 640, 575, 10, '#8a8972', 600, 'center');
+  roundedRect(ctx, 110, 532, 340, 43, 12, '#55784d');
+  text(ctx, 'PRESS ENTER OR CLICK TO GROW ANOTHER YEAR', 280, 553.5, 9.5, '#fff6df', 800, 'center');
+  text(ctx, 'Thank you for making Embervale bloom.', 280, 591, 10, '#8a8972', 600, 'center');
   ctx.restore();
 }
 

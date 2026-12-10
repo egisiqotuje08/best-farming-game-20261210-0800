@@ -173,6 +173,7 @@ function createWorld(random = Math.random) {
     order.done = true;
     state.coins += order.reward;
     state.stars += 1;
+    state.ordersDone = (state.ordersDone || 0) + 1;
     showBanner('Order delivered!', `+${order.reward} coins  •  A star for your good work`);
     addFloat(1050, 356, `+${order.reward} ✦`, '#ffe18a');
     burst(1050, 355, '#ffd66b', 18);
@@ -260,6 +261,7 @@ function createWorld(random = Math.random) {
         plot.prime = false;
         events |= EVENT_HARVEST;
         burst(x, y, prime ? '#ffe37a' : crop.hue, prime ? 18 : 11);
+        if (prime) state.primeHarvests = (state.primeHarvests || 0) + 1;
         addFloat(x, y - 15, prime ? `Prime! +${amount}` : `+${amount} ${crop.name}`, prime ? '#ffe88a' : '#fff0bf');
         events |= completeOrderIfReady();
       }
@@ -290,7 +292,7 @@ function createWorld(random = Math.random) {
       state.tool = 'hoe';
       state.seedIdx = 0;
       state.order = { crop: 0, qty: 5, have: 0, reward: 90, done: false };
-      state.player = { x: 456, y: 543, tx: 456, ty: 543, dir: 1, walk: 0, actionT: 0, action: '' };
+      state.player = { x: 648, y: 500, tx: 648, ty: 500, dir: -1, walk: 0.3, actionT: 0.3, action: 'hoe' };
 
       for (let row = 0; row < ROWS; row++) {
         for (let col = 0; col < COLS; col++) {
@@ -340,6 +342,10 @@ function createWorld(random = Math.random) {
         { x: 389, y: 282, ph: 4.4, color: '#c2a2e8' }
       ];
       burst(520, 490, '#8dd7e8', 12);
+      burst(318, 300, '#ffd75e', 16);
+      addFloat(424, 452, 'Watering…', '#bfe9f2');
+      addFloat(322, 272, '★ Prime!', '#ffe88a');
+      addFloat(642, 352, '+2 Sunwheat', '#fff0bf');
     } else if (name === 'harvest') {
       state.day = 10;
       state.seasonIdx = 2;
@@ -383,13 +389,15 @@ function createWorld(random = Math.random) {
       state.coins = 516;
       state.energy = 26;
       state.stars = 7;
+      state.ordersDone = 6;
+      state.primeHarvests = 9;
       state.over = true;
       state.seeds = [1, 0, 1, 0];
       state.harvest = [5, 3, 2, 4];
       state.tool = 'hand';
       state.seedIdx = 2;
       state.order = { crop: 2, qty: 6, have: 6, reward: 324, done: true };
-      state.player = { x: 446, y: 544, tx: 446, ty: 544, dir: 1, walk: 0, actionT: 0, action: '' };
+      state.player = { x: 700, y: 512, tx: 700, ty: 512, dir: -1, walk: 0.2, actionT: 0.3, action: 'hand' };
 
       for (let i = 0; i < state.plots.length; i++) {
         const row = Math.floor(i / COLS);
